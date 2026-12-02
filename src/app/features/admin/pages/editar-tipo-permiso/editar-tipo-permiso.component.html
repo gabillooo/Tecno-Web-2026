@@ -47,13 +47,13 @@
   
         <div class="grilla grilla--2">
           <div class="campo-grupo">
-            <label class="etiqueta" for="tarifa">Tarifa (CLP)</label>
+            <label class="etiqueta" for="tarifa">Tarifa (USD)</label>
             <input
               id="tarifa"
               class="campo"
               type="number"
               min="0"
-              step="1"
+              step="0.01"
               formControlName="tarifa"
               [class.campo--error]="form.controls.tarifa.touched && form.controls.tarifa.invalid"
             />

@@ -1,2 +1,16 @@
 /* Reutiliza los mismos estilos de tabla del catálogo administrativo. */
 @import '../../../admin/admin-shared.css';
+
+
+/* Centra el encabezado de acciones y su botón solo en este catálogo. */
+.admin-tabla th:last-child {
+  text-align: center;
+}
+
+.admin-tabla td:last-child {
+  text-align: center;
+}
+
+.admin-tabla td:last-child .acciones {
+  justify-content: center;
+}

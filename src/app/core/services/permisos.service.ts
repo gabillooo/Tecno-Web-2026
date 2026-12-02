@@ -13,7 +13,7 @@ const TIPOS: TipoPermiso[] = [
       { id: 'r1', descripcion: 'RUT del solicitante', obligatorio: true },
       { id: 'r2', descripcion: 'Certificado de uso de suelo', obligatorio: true }
     ],
-    tarifa: 25000,
+    tarifa: 25.00,
     plazoEstimadoDias: 5,
     vigenteDesde: '2026-01-01',
     activo: true
@@ -26,7 +26,7 @@ const TIPOS: TipoPermiso[] = [
     requisitos: [
       { id: 'r3', descripcion: 'Plan de seguridad', obligatorio: true }
     ],
-    tarifa: 15000,
+    tarifa: 15.00,
     plazoEstimadoDias: 7,
     vigenteDesde: '2026-01-01',
     activo: true
@@ -39,7 +39,7 @@ const TIPOS: TipoPermiso[] = [
     requisitos: [
       { id: 'r4', descripcion: 'Croquis de ubicación', obligatorio: true }
     ],
-    tarifa: 18000,
+    tarifa: 18.00,
     plazoEstimadoDias: 3,
     vigenteDesde: '2026-01-01',
     activo: true

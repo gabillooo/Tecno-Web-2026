@@ -20,7 +20,7 @@
         <tr *ngFor="let tipo of tipos">
           <td>{{ tipo.nombre }}</td>
           <td>{{ tipo.categoria }}</td>
-          <td>{{ tipo.tarifa | currency:'CLP' }}</td>
+          <td>{{ tipo.tarifa | currency:'USD':'code':'1.2-2':'en-US' }}</td>
           <td>{{ tipo.plazoEstimadoDias }} días</td>
           <td>
             <span class="pill" [ngClass]="tipo.activo ? 'pill--verde' : 'pill--gris'">

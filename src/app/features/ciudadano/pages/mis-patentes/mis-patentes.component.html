@@ -25,7 +25,15 @@
         <div><dt>Folio</dt><dd>{{ patente.folio }}</dd></div>
         <div><dt>Dirección</dt><dd>{{ direccion(patente) }}</dd></div>
         <div><dt>Fecha de aprobación</dt><dd>{{ (patente.fechaEmision || patente.fechaActualizacion) | date:'dd/MM/yyyy':'UTC' }}</dd></div>
+        <div *ngIf="patente.fechaVencimiento"><dt>Vigencia hasta</dt><dd>{{ patente.fechaVencimiento | date:'dd/MM/yyyy':'UTC' }}</dd></div>
       </dl>
+      <p class="aviso-vencimiento" *ngIf="patente.fechaVencimiento && diasParaVencer(patente.fechaVencimiento) <= 30"
+        [class.aviso-vencimiento--vencido]="diasParaVencer(patente.fechaVencimiento) < 0" role="status">
+        <ng-container *ngIf="diasParaVencer(patente.fechaVencimiento) < 0">Este permiso está vencido. Gestiona su renovación.</ng-container>
+        <ng-container *ngIf="diasParaVencer(patente.fechaVencimiento) >= 0 && diasParaVencer(patente.fechaVencimiento) <= 30">
+          Recordatorio: vence {{ patente.fechaVencimiento | date:'dd/MM/yyyy':'UTC' }} (en {{ diasParaVencer(patente.fechaVencimiento) }} días).
+        </ng-container>
+      </p>
     </article>
     <p class="notice" *ngIf="patentes.length === 0">Todavía no tienes patentes emitidas.</p>
   </div>

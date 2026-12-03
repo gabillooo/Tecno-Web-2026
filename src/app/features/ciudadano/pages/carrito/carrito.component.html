@@ -27,7 +27,13 @@
           <div><span class="paso">01</span><h2 id="tramites-pendientes">Trámites aprobados</h2></div>
           <span class="aprobado">Aprobados</span>
         </div>
+        <p class="seleccion-ayuda">Marca los permisos que quieras pagar ahora. Los demás seguirán pendientes en el carrito.</p>
         <article class="item-tramite" *ngFor="let item of tramites">
+          <label class="seleccion-tramite">
+            <input type="checkbox" [checked]="seleccionados[item.solicitud.id]"
+              (change)="alternarSeleccion(item.solicitud.id, $any($event.target).checked)"
+              [attr.aria-label]="'Pagar ' + item.solicitud.tipoPermisoNombre + ', folio ' + item.solicitud.folio" />
+          </label>
           <div class="item-tramite__icono" aria-hidden="true">✓</div>
           <div class="item-tramite__detalle">
             <strong>{{ item.solicitud.tipoPermisoNombre }}</strong>
@@ -35,7 +41,7 @@
           </div>
           <strong class="monto">{{ item.monto | currency:'USD':'code':'1.2-2':'en-US' }}</strong>
         </article>
-        <div class="total"><span>Total a pagar</span><strong>{{ total(tramites) | currency:'USD':'code':'1.2-2':'en-US' }}</strong></div>
+        <div class="total"><span>{{ tramitesSeleccionados(tramites).length }} seleccionados · Total a pagar</span><strong>{{ total(tramites) | currency:'USD':'code':'1.2-2':'en-US' }}</strong></div>
       </section>
 
       <form class="panel-pago tarjeta" [formGroup]="form" (ngSubmit)="pagar(tramites)" novalidate>
@@ -94,7 +100,7 @@
 
         <p class="nota-seguridad">Esta demostración no procesa cobros reales ni guarda los datos de tu tarjeta.</p>
         <p class="alerta alerta--error" role="alert" *ngIf="error">{{ error }}</p>
-        <button type="submit" class="boton boton--bloque boton-pagar" [disabled]="cargando || pagoCompletado">
+        <button type="submit" class="boton boton--bloque boton-pagar" [disabled]="cargando || tramitesSeleccionados(tramites).length === 0">
           <span class="girador" *ngIf="cargando" aria-hidden="true"></span>
           {{ cargando ? 'Registrando pago...' : 'Pagar ' + (total(tramites) | currency:'USD':'code':'1.2-2':'en-US') }}
         </button>
@@ -104,7 +110,7 @@
     <aside class="resumen tarjeta">
       <p class="sobrelinea">RESUMEN</p>
       <h2>Tu pago</h2>
-      <div class="resumen__linea"><span>Trámites</span><strong>{{ tramites.length }}</strong></div>
+      <div class="resumen__linea"><span>Trámites seleccionados</span><strong>{{ tramitesSeleccionados(tramites).length }}</strong></div>
       <div class="resumen__total"><span>Total</span><strong>{{ total(tramites) | currency:'USD':'code':'1.2-2':'en-US' }}</strong></div>
       <p class="resumen__ayuda">Al continuar, cada trámite pagado quedará marcado como pagado en tu cuenta.</p>
     </aside>

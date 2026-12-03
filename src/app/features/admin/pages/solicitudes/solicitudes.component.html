@@ -14,17 +14,35 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let s of solicitudes">
+        <ng-container *ngFor="let s of solicitudes">
+        <tr>
           <td>{{ s.folio }}</td>
           <td>{{ s.solicitanteNombre || s.solicitanteId }}</td>
           <td>{{ s.tipoPermisoNombre }}
-            <details *ngIf="s.datosFormulario['motivo']">
-              <summary>Ver motivo</summary>
-              <p>{{ s.datosFormulario['motivo'] }}</p>
-            </details>
           </td>
           <td>
             <span class="pill" [ngClass]="clasePill(s.estado)">{{ etiqueta(s.estado) }}</span>
+            <details *ngIf="s.estado === estadoRechazado && s.observaciones.length">
+              <summary>Ver motivo del rechazo</summary>
+              <p>{{ s.observaciones[s.observaciones.length - 1].mensaje }}</p>
+            </details>
+            <details *ngIf="s.historialAcciones?.length">
+              <summary>Historial de acciones</summary>
+              <ol class="historial-admin">
+                <li *ngFor="let accion of s.historialAcciones">
+                  <strong>{{ accion.accion }}</strong>
+                  <span>{{ accion.fecha | date:'dd/MM/yyyy HH:mm':'UTC' }} · {{ accion.autor }}</span>
+                  <p *ngIf="accion.detalle">{{ accion.detalle }}</p>
+                </li>
+              </ol>
+            </details>
+            <details *ngIf="esPermisoAprobado(s.estado)">
+              <summary>{{ s.fechaVencimiento ? 'Actualizar vencimiento' : 'Configurar vencimiento' }}</summary>
+              <label class="fecha-vencimiento-label" [for]="'vencimiento-' + s.id">Válido hasta</label>
+              <input class="fecha-vencimiento-input" type="date" [id]="'vencimiento-' + s.id"
+                [(ngModel)]="s.fechaVencimiento" [ngModelOptions]="{standalone: true}" />
+              <button type="button" class="boton boton--pequeno" (click)="configurarVencimiento(s.id, s.fechaVencimiento)">Guardar y activar recordatorio</button>
+            </details>
           </td>
           <td>{{ s.fechaActualizacion | date }}</td>
           <td>
@@ -34,6 +52,22 @@
             </div>
           </td>
         </tr>
+        <tr *ngIf="solicitudRechazoId === s.id" class="fila-rechazo">
+          <td colspan="6">
+            <form (ngSubmit)="confirmarRechazo(s.id)" #formRechazo="ngForm">
+              <label [for]="'motivo-' + s.id">Motivo del rechazo</label>
+              <textarea [id]="'motivo-' + s.id" name="motivoRechazo" [(ngModel)]="motivoRechazo"
+                required minlength="5" maxlength="1000" rows="3"
+                placeholder="Explica por qué se rechaza la solicitud y qué debe corregir el ciudadano."></textarea>
+              <small>El motivo será visible para el ciudadano.</small>
+              <div class="acciones">
+                <button type="submit" class="boton boton--contorno boton--pequeno" [disabled]="formRechazo.invalid || !motivoRechazo.trim()">Confirmar rechazo</button>
+                <button type="button" class="boton boton--pequeno" (click)="cancelarRechazo()">Cancelar</button>
+              </div>
+            </form>
+          </td>
+        </tr>
+        </ng-container>
       </tbody>
     </table>
   </div>

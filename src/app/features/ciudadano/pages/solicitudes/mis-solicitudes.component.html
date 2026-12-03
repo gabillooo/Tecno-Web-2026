@@ -22,13 +22,33 @@
           <span class="pill" [ngClass]="clasePill(solicitud.estado)">{{ etiqueta(solicitud.estado) }}</span>
         </div>
         <p>{{ solicitud.tipoPermisoNombre }}</p>
+        <div class="avance-tramite" [class.avance-tramite--rechazado]="solicitud.estado === estadoRechazado">
+          <div class="avance-tramite__texto"><strong>Avance</strong><span>{{ progresoLabel(solicitud.estado) }}</span></div>
+          <div class="avance-tramite__barra" role="progressbar" [attr.aria-valuenow]="progreso(solicitud.estado)" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Avance del trámite: ' + progresoLabel(solicitud.estado)">
+            <span [style.width.%]="progreso(solicitud.estado)"></span>
+          </div>
+        </div>
         <dl>
           <div><dt>Folio</dt><dd>{{ solicitud.folio }}</dd></div>
           <div><dt>Dirección</dt><dd>{{ direccion(solicitud) }}</dd></div>
           <div><dt>Fecha de solicitud</dt><dd>{{ solicitud.fechaCreacion | date:'dd/MM/yyyy':'UTC' }}</dd></div>
           <div><dt>Última actualización</dt><dd>{{ solicitud.fechaActualizacion | date:'dd/MM/yyyy':'UTC' }}</dd></div>
           <div *ngIf="solicitud.datosFormulario['motivo']"><dt>Motivo</dt><dd>{{ solicitud.datosFormulario['motivo'] }}</dd></div>
+          <div *ngIf="solicitud.estado === estadoRechazado && solicitud.observaciones.length">
+            <dt>Motivo del rechazo</dt>
+            <dd>{{ solicitud.observaciones[solicitud.observaciones.length - 1].mensaje }}</dd>
+          </div>
         </dl>
+        <details class="historial-acciones" *ngIf="solicitud.historialAcciones?.length">
+          <summary>Historial de acciones</summary>
+          <ol>
+            <li *ngFor="let accion of solicitud.historialAcciones">
+              <strong>{{ accion.accion }}</strong>
+              <span>{{ accion.fecha | date:'dd/MM/yyyy HH:mm':'UTC' }} · {{ accion.autor }}</span>
+              <p *ngIf="accion.detalle">{{ accion.detalle }}</p>
+            </li>
+          </ol>
+        </details>
       </article>
       <p class="aviso" *ngIf="solicitudes.length === 0">Aún no tienes trámites solicitados.</p>
     </div>

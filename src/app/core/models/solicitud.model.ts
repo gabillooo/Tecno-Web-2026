@@ -16,6 +16,14 @@ export interface ObservacionTramite {
   resuelta: boolean;
 }
 
+export interface HistorialAccion {
+  id: string;
+  fecha: string;
+  autor: string;
+  accion: string;
+  detalle?: string;
+}
+
 export interface ComprobantePago {
   id: string;
   monto: number;
@@ -39,6 +47,8 @@ export interface Solicitud {
   fechaCreacion: string; // ISO date
   fechaActualizacion: string; // ISO date
   fechaEmision?: string; // ISO date
+  fechaVencimiento?: string; // ISO date, cuando el permiso tiene vigencia definida
+  historialAcciones?: HistorialAccion[];
 }
 
 /** Los 4 pasos estándar del flujo guiado de solicitud (ciudadano) */

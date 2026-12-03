@@ -23,6 +23,7 @@ const ENLACES_CIUDADANO: EnlaceNavbar[] = [
   { etiqueta: 'Mis trámites', ruta: '/ciudadano/solicitudes', activoSi: (url) => url.startsWith('/ciudadano/solicitudes') },
   { etiqueta: 'Mis patentes', ruta: '/ciudadano/mis-patentes', activoSi: (url) => url.startsWith('/ciudadano/mis-patentes') },
   { etiqueta: 'Permisos disponibles', ruta: '/ciudadano/permisos', activoSi: (url) => url.startsWith('/ciudadano/permisos') },
+  { etiqueta: 'Nueva solicitud', ruta: '/ciudadano/nueva-solicitud', activoSi: (url) => url.startsWith('/ciudadano/nueva-solicitud') },
 ];
 
 @Component({

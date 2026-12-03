@@ -43,6 +43,51 @@ const TIPOS: TipoPermiso[] = [
     plazoEstimadoDias: 3,
     vigenteDesde: '2026-01-01',
     activo: true
+  },
+  {
+    id: 'circulacion',
+    nombre: 'Permiso de circulación',
+    categoria: TipoPermisoCategoria.PERMISO_CIRCULACION,
+    descripcion: 'Permite circular legalmente por el territorio nacional con un vehículo motorizado.',
+    requisitos: [
+      { id: 'r5', descripcion: 'Permiso de circulación anterior o documento de primera inscripción', obligatorio: true },
+      { id: 'r6', descripcion: 'Revisión técnica y análisis de gases vigentes', obligatorio: true },
+      { id: 'r7', descripcion: 'Seguro obligatorio vigente', obligatorio: true }
+    ],
+    tarifa: 30.00,
+    plazoEstimadoDias: 2,
+    vigenteDesde: '2026-01-01',
+    activo: true
+  },
+  {
+    id: 'obra-menor',
+    nombre: 'Permiso de construcción menor',
+    categoria: TipoPermisoCategoria.PERMISO_CONSTRUCCION_MENOR,
+    descripcion: 'Autoriza ampliaciones, reparaciones y obras menores conforme a la normativa municipal.',
+    requisitos: [
+      { id: 'r8', descripcion: 'Formulario de solicitud de obra menor', obligatorio: true },
+      { id: 'r9', descripcion: 'Croquis y descripción de los trabajos', obligatorio: true },
+      { id: 'r10', descripcion: 'Acreditación de dominio o autorización del propietario', obligatorio: true }
+    ],
+    tarifa: 40.00,
+    plazoEstimadoDias: 10,
+    vigenteDesde: '2026-01-01',
+    activo: true
+  },
+  {
+    id: 'feria-temporal',
+    nombre: 'Permiso para feria temporal',
+    categoria: TipoPermisoCategoria.OCUPACION_VIA_PUBLICA,
+    descripcion: 'Autoriza la instalación temporal de un puesto en ferias o actividades comunitarias.',
+    requisitos: [
+      { id: 'r11', descripcion: 'Identificación del solicitante', obligatorio: true },
+      { id: 'r12', descripcion: 'Descripción del puesto y productos ofrecidos', obligatorio: true },
+      { id: 'r13', descripcion: 'Fechas y ubicación solicitadas', obligatorio: true }
+    ],
+    tarifa: 12.00,
+    plazoEstimadoDias: 4,
+    vigenteDesde: '2026-01-01',
+    activo: true
   }
 ];
 

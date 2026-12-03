@@ -52,6 +52,13 @@ export class MisPatentesComponent implements OnInit {
     return ESTADO_SOLICITUD_LABEL[solicitud.estado];
   }
 
+  diasParaVencer(fechaVencimiento: string): number {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+    const vencimiento = new Date(`${fechaVencimiento.slice(0, 10)}T00:00:00`);
+    return Math.ceil((vencimiento.getTime() - hoy.getTime()) / 86400000);
+  }
+
   private esPatente(solicitud: Solicitud): boolean {
     return solicitud.tipoPermisoId.toLocaleLowerCase().includes('patente') ||
       solicitud.tipoPermisoNombre.toLocaleLowerCase().includes('patente');

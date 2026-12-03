@@ -20,6 +20,9 @@ import {
 })
 export class SolicitudesComponent implements OnInit {
   solicitudes$!: Observable<Solicitud[]>;
+  solicitudRechazoId: string | null = null;
+  motivoRechazo = '';
+  readonly estadoRechazado = EstadoSolicitud.RECHAZADO;
 
   constructor(private readonly solicitudesService: SolicitudesService) {}
 
@@ -32,9 +35,34 @@ export class SolicitudesComponent implements OnInit {
   }
 
   rechazar(id: string): void {
+    this.solicitudRechazoId = id;
+    this.motivoRechazo = '';
+  }
+
+  confirmarRechazo(id: string): void {
+    const mensaje = this.motivoRechazo.trim();
+    if (!mensaje) return;
+
     this.solicitudesService
-      .resolver({ solicitudId: id, accion: 'RECHAZAR', mensaje: 'Faltan antecedentes obligatorios.' })
-      .subscribe();
+      .resolver({ solicitudId: id, accion: 'RECHAZAR', mensaje })
+      .subscribe(() => {
+        this.solicitudRechazoId = null;
+        this.motivoRechazo = '';
+      });
+  }
+
+  cancelarRechazo(): void {
+    this.solicitudRechazoId = null;
+    this.motivoRechazo = '';
+  }
+
+  configurarVencimiento(id: string, fecha: string | undefined): void {
+    if (!fecha) return;
+    this.solicitudesService.configurarVencimiento(id, fecha).subscribe();
+  }
+
+  esPermisoAprobado(estado: EstadoSolicitud): boolean {
+    return [EstadoSolicitud.RESUELTO, EstadoSolicitud.PAGADO, EstadoSolicitud.CERRADO].includes(estado);
   }
 
   etiqueta(estado: EstadoSolicitud): string {

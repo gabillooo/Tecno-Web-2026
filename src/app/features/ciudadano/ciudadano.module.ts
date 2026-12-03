@@ -9,6 +9,7 @@ import { PerfilCiudadanoComponent } from './pages/perfil/perfil-ciudadano.compon
 import { PermisosDisponiblesComponent } from './pages/permisos-disponibles/permisos-disponibles.component';
 import { MisSolicitudesComponent } from './pages/solicitudes/mis-solicitudes.component';
 import { MisPatentesComponent } from './pages/mis-patentes/mis-patentes.component';
+import { CarritoComponent } from './pages/carrito/carrito.component';
 
 const routes: Routes = [
   { path: 'solicitudes', component: MisSolicitudesComponent },
@@ -16,12 +17,13 @@ const routes: Routes = [
   { path: 'permisos/:permisoId/solicitar', component: SolicitarTramiteComponent },
   { path: 'permisos', component: PermisosDisponiblesComponent },
   { path: 'perfil', component: PerfilCiudadanoComponent },
+  { path: 'carrito', component: CarritoComponent },
   { path: 'mis-patentes', component: MisPatentesComponent },
   { path: '', pathMatch: 'full', component: HomeCiudadanoComponent },
 ];
 
 @NgModule({
-  declarations: [SolicitarTramiteComponent, HomeCiudadanoComponent, PerfilCiudadanoComponent, PermisosDisponiblesComponent, MisSolicitudesComponent, MisPatentesComponent],
+  declarations: [SolicitarTramiteComponent, HomeCiudadanoComponent, PerfilCiudadanoComponent, PermisosDisponiblesComponent, MisSolicitudesComponent, MisPatentesComponent, CarritoComponent],
   imports: [CommonModule, ReactiveFormsModule, RouterModule.forChild(routes)],
 })
 export class CiudadanoModule {}

@@ -1,14 +1,39 @@
-/* Tarjeta de acceso centrada. Colores, campos y botones vienen de styles.css. */
-.login {
-  max-width: 440px;
-  margin: 4vh auto 0;
+.auth-shell {
+  display: grid;
+  min-height: 560px;
+  place-items: center;
+  margin: -32px -24px -48px;
+  padding: 36px 20px;
+  background: var(--celeste-claro);
 }
 
+.login {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: 0 10px 30px rgb(17 47 78 / 8%);
+}
+
+.login .tarjeta__cuerpo { padding: 28px 30px 24px; }
 .login h1 {
-  font-size: 1.625rem;
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 1.35rem;
 }
 
 .intro {
-  margin: 0 0 20px;
-  font-size: .95rem;
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: .82rem;
 }
+
+.auth-icono { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 8px; border-radius: 7px; background: var(--navy); color: var(--blanco); font-size: 1.35rem; font-weight: 700; }
+.login .etiqueta { font-size: .85rem; }
+.login .campo { min-height: 40px; border-width: 1px; border-color: #cbd3da; font-size: .9rem; }
+.login .campo-grupo { gap: 4px; margin-bottom: 12px; }
+.login .boton--bloque { min-height: 42px; margin-top: 4px; }
+.pie-tarjeta { margin: 16px 0 0; color: var(--tx2); font-size: .82rem; text-align: center; }
+.pie-tarjeta a { color: var(--navy); font-weight: 700; }
+
+@media (max-width: 640px) { .auth-shell { min-height: 520px; margin-right: -16px; margin-left: -16px; } .login .tarjeta__cuerpo { padding: 24px 22px; } }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable, map, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
   EstadoSolicitud,
   ESTADO_SOLICITUD_COLOR,
@@ -17,8 +17,7 @@ import { SolicitudesService } from '../../../../core/services/solicitudes.servic
 })
 export class MisSolicitudesComponent implements OnInit {
   usuario: Usuario | null = null;
-  patentesEmitidas$!: Observable<Solicitud[]>;
-  solicitudesEnSeguimiento$!: Observable<Solicitud[]>;
+  historial$!: Observable<Solicitud[]>;
 
   constructor(
     private readonly auth: AuthService,
@@ -31,23 +30,10 @@ export class MisSolicitudesComponent implements OnInit {
       ? this.solicitudesService.misSolicitudes(this.usuario.id)
       : of([] as Solicitud[]);
 
-    this.patentesEmitidas$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter(
-        (solicitud) =>
-          solicitud.tipoPermisoId === 'patente' &&
-          solicitud.estado === EstadoSolicitud.CERRADO
-      ))
-    );
-    this.solicitudesEnSeguimiento$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter(
-        (solicitud) =>
-          solicitud.tipoPermisoId !== 'patente' ||
-          solicitud.estado !== EstadoSolicitud.CERRADO
-      ))
-    );
+    this.historial$ = solicitudes$;
   }
 
-  nombreComercial(solicitud: Solicitud): string {
+  nombreTramite(solicitud: Solicitud): string {
     return String(solicitud.datosFormulario['nombreComercial'] ?? solicitud.tipoPermisoNombre);
   }
 
@@ -62,4 +48,5 @@ export class MisSolicitudesComponent implements OnInit {
   clasePill(estado: EstadoSolicitud): string {
     return 'pill--' + ESTADO_SOLICITUD_COLOR[estado];
   }
+
 }

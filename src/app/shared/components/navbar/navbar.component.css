@@ -6,13 +6,14 @@
 .navbar {
   background: var(--navy);
   color: var(--blanco);
+  box-shadow: 0 2px 10px rgb(17 47 78 / 12%);
 }
 
 .navbar__interior {
   display: flex;
   align-items: stretch;
-  gap: 32px;
-  min-height: 64px;
+  gap: 24px;
+  min-height: 58px;
 }
 
 /* Marca a la izquierda */
@@ -25,9 +26,9 @@
 }
 
 .marca__sigla {
-  padding-right: 12px;
-  border-right: 2px solid var(--cian);
-  font: 900 1.25rem var(--fuente-titulo);
+  padding-right: 0;
+  border: 0;
+  font: 900 1.1rem var(--fuente-titulo);
   letter-spacing: .04em;
 }
 
@@ -48,7 +49,7 @@
   padding: 0 14px;
   border-bottom: 3px solid transparent;
   color: var(--celeste);
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 600;
   text-decoration: none;
 }
@@ -58,9 +59,25 @@
 }
 
 .enlace.activo {
-  border-bottom-color: var(--cian);
+  position: relative;
   color: var(--blanco);
 }
+
+.enlace.activo::after {
+  position: absolute;
+  right: 14px;
+  bottom: 0;
+  left: 14px;
+  height: 3px;
+  background: var(--cian);
+  content: '';
+}
+
+.acciones-auth { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.accion-auth { padding: 8px 13px; border: 1px solid transparent; border-radius: 4px; color: var(--celeste); font-size: .9rem; font-weight: 600; text-decoration: none; }
+.accion-auth:hover, .accion-auth.activo { color: var(--blanco); }
+.accion-auth--primaria { background: var(--cian); color: var(--navy); }
+.accion-auth--primaria:hover, .accion-auth--primaria.activo { background: #42cce8; color: var(--navy); }
 
 /* Sistemas que aún no existen */
 .enlace--proximamente {
@@ -82,8 +99,8 @@
 
 .avatar {
   display: grid;
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   place-items: center;
   padding: 0;
   background: var(--cian);
@@ -97,6 +114,11 @@
 .avatar:focus-visible {
   outline-offset: 2px; /* sobre el avatar cian, el anillo necesita separación */
 }
+
+.carrito-link { display: grid; width: 40px; height: 40px; place-items: center; align-self: center; margin-left: auto; color: var(--blanco); text-decoration: none; border-radius: 50%; }
+.usuario--ciudadano { margin-left: 0; }
+.carrito-link:hover, .carrito-link:focus-visible { background: rgb(255 255 255 / 12%); }
+.carrito-link svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 
 .menu {
   position: absolute;
@@ -166,8 +188,9 @@
   }
 
   .marca,
+  .carrito-link,
   .usuario {
-    min-height: 64px;
+    min-height: 58px;
   }
 
   .enlaces {
@@ -180,4 +203,12 @@
     min-height: 44px;
     white-space: nowrap;
   }
+  .acciones-auth { min-height: 58px; }
+}
+
+@media (max-width: 520px) {
+  .navbar__interior { padding-right: 16px; padding-left: 16px; }
+  .marca__nombre { font-size: .85rem; }
+  .acciones-auth { gap: 2px; }
+  .accion-auth { padding: 7px 8px; font-size: .82rem; }
 }

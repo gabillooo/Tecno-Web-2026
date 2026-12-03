@@ -32,6 +32,7 @@ const ENLACES_CIUDADANO: EnlaceNavbar[] = [
 })
 export class NavbarComponent {
   menuAbierto = false;
+  readonly rolCiudadano = RolUsuario.CIUDADANO;
 
   readonly usuario$: Observable<Usuario | null>;
   readonly url$: Observable<string>;

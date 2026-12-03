@@ -11,6 +11,8 @@ import { EstadoSolicitud } from '../enums/estado-solicitud.enum';
 import { AuthService } from './auth.service';
 import { PermisosService } from './permisos.service';
 
+const SOLICITUDES_STORAGE_KEY = 'permisos_solicitudes';
+
 @Injectable({ providedIn: 'root' })
 export class SolicitudesService {
   private readonly datos = new BehaviorSubject<Solicitud[]>([
@@ -180,7 +182,9 @@ export class SolicitudesService {
   constructor(
     private readonly auth: AuthService,
     private readonly permisos: PermisosService
-  ) {}
+  ) {
+    this.datos.next(this.leerPersistidas() ?? this.datos.value);
+  }
 
   // El segundo argumento es opcional para conservar las llamadas del flujo por pasos.
   iniciarSolicitud(
@@ -214,7 +218,7 @@ export class SolicitudesService {
           fechaCreacion: fecha.toISOString(),
           fechaActualizacion: fecha.toISOString()
         };
-        this.datos.next([...this.datos.value, solicitud]);
+        this.guardar([...this.datos.value, solicitud]);
         return of(solicitud);
       })
     );
@@ -248,15 +252,15 @@ export class SolicitudesService {
     }));
   }
 
-  pagarSimulado(id: string): Observable<ComprobantePago> {
+  pagarSimulado(id: string, monto: number): Observable<ComprobantePago> {
     const p = {
       id: crypto.randomUUID(),
-      monto: 25000,
+      monto,
       fecha: new Date().toISOString(),
       numeroTransaccionSimulado: 'TX-' + Date.now()
     };
 
-    this.cambiar(id, (s) => ({ ...s, comprobantePago: p })).subscribe();
+    this.cambiar(id, (s) => ({ ...s, comprobantePago: p, estado: EstadoSolicitud.PAGADO })).subscribe();
     return of(p);
   }
 
@@ -325,8 +329,26 @@ export class SolicitudesService {
     fn: (s: Solicitud) => Solicitud
   ): Observable<Solicitud> {
     const n = fn(this.datos.value.find((s) => s.id === id)!);
-    this.datos.next(this.datos.value.map((s) => (s.id === id ? n : s)));
+    this.guardar(this.datos.value.map((s) => (s.id === id ? n : s)));
     return of(n);
+  }
+
+  private guardar(solicitudes: Solicitud[]): void {
+    this.datos.next(solicitudes);
+    try {
+      localStorage.setItem(SOLICITUDES_STORAGE_KEY, JSON.stringify(solicitudes));
+    } catch {
+      // La sesión sigue funcionando aunque el navegador no permita almacenamiento local.
+    }
+  }
+
+  private leerPersistidas(): Solicitud[] | null {
+    try {
+      const raw = localStorage.getItem(SOLICITUDES_STORAGE_KEY);
+      return raw ? JSON.parse(raw) as Solicitud[] : null;
+    } catch {
+      return null;
+    }
   }
 
   private siguienteFolio(): number {

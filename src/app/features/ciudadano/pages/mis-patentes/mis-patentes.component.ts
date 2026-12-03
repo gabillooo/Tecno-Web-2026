@@ -28,15 +28,15 @@ export class MisPatentesComponent implements OnInit {
     this.usuario = this.auth.usuarioActual;
     const solicitudes$ = this.usuario
       ? this.solicitudesService.misSolicitudes(this.usuario.id).pipe(
-          map((solicitudes) => solicitudes.filter((solicitud) => solicitud.tipoPermisoId === 'patente'))
+          map((solicitudes) => solicitudes.filter((solicitud) => this.esPatente(solicitud)))
         )
       : of([]);
 
     this.patentesEmitidas$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter((solicitud) => solicitud.estado === EstadoSolicitud.CERRADO))
+      map((solicitudes) => solicitudes.filter((solicitud) => this.estaAprobada(solicitud.estado)))
     );
     this.solicitudesPatentes$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter((solicitud) => solicitud.estado !== EstadoSolicitud.CERRADO))
+      map((solicitudes) => solicitudes.filter((solicitud) => this.estaEnRevision(solicitud.estado)))
     );
   }
 
@@ -50,5 +50,18 @@ export class MisPatentesComponent implements OnInit {
 
   estadoLabel(solicitud: Solicitud): string {
     return ESTADO_SOLICITUD_LABEL[solicitud.estado];
+  }
+
+  private esPatente(solicitud: Solicitud): boolean {
+    return solicitud.tipoPermisoId.toLocaleLowerCase().includes('patente') ||
+      solicitud.tipoPermisoNombre.toLocaleLowerCase().includes('patente');
+  }
+
+  private estaAprobada(estado: EstadoSolicitud): boolean {
+    return [EstadoSolicitud.RESUELTO, EstadoSolicitud.PAGADO, EstadoSolicitud.CERRADO].includes(estado);
+  }
+
+  private estaEnRevision(estado: EstadoSolicitud): boolean {
+    return [EstadoSolicitud.RECIBIDO, EstadoSolicitud.EN_REVISION, EstadoSolicitud.EN_PROCESO].includes(estado);
   }
 }

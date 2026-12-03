@@ -1,0 +1,112 @@
+<section class="carrito-pagos" *ngIf="tramites$ | async as tramites">
+  <header class="encabezado-pagos">
+    <div>
+      <p class="sobrelinea">PORTAL CIUDADANO</p>
+      <h1>Carrito de pagos</h1>
+      <p class="texto-suave">Paga los trámites que ya fueron aprobados.</p>
+    </div>
+    <span class="contador">{{ tramites.length }} {{ tramites.length === 1 ? 'trámite pendiente' : 'trámites pendientes' }}</span>
+  </header>
+
+  <div class="pago-exito" *ngIf="pagoCompletado" role="status">
+    <strong>Pago registrado correctamente.</strong>
+    <span>La transacción es simulada y quedó asociada a tus trámites.</span>
+  </div>
+
+  <div class="sin-pagos tarjeta" *ngIf="tramites.length === 0">
+    <div class="carrito-vacio" aria-hidden="true">✓</div>
+    <h2>{{ pagoCompletado ? '¡Listo, pago recibido!' : 'No tienes pagos pendientes' }}</h2>
+    <p class="texto-suave">Los trámites aprobados aparecerán aquí cuando tengan un pago por realizar.</p>
+    <a routerLink="/ciudadano/solicitudes" class="boton boton--contorno">Ver mis trámites</a>
+  </div>
+
+  <div class="checkout" *ngIf="tramites.length > 0">
+    <div class="checkout__principal">
+      <section class="panel-pago tarjeta" aria-labelledby="tramites-pendientes">
+        <div class="panel-pago__encabezado">
+          <div><span class="paso">01</span><h2 id="tramites-pendientes">Trámites aprobados</h2></div>
+          <span class="aprobado">Aprobados</span>
+        </div>
+        <article class="item-tramite" *ngFor="let item of tramites">
+          <div class="item-tramite__icono" aria-hidden="true">✓</div>
+          <div class="item-tramite__detalle">
+            <strong>{{ item.solicitud.tipoPermisoNombre }}</strong>
+            <span>Folio {{ item.solicitud.folio }}</span>
+          </div>
+          <strong class="monto">{{ item.monto | currency:'USD':'code':'1.2-2':'en-US' }}</strong>
+        </article>
+        <div class="total"><span>Total a pagar</span><strong>{{ total(tramites) | currency:'USD':'code':'1.2-2':'en-US' }}</strong></div>
+      </section>
+
+      <form class="panel-pago tarjeta" [formGroup]="form" (ngSubmit)="pagar(tramites)" novalidate>
+        <div class="panel-pago__encabezado">
+          <div><span class="paso">02</span><h2>Datos para el pago</h2></div>
+          <span class="simulado">Pago de demostración</span>
+        </div>
+
+        <h3>Datos del titular</h3>
+        <div class="campos-grid">
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-nombre">Nombre completo</label>
+            <input id="pago-nombre" class="campo" formControlName="nombre" autocomplete="name" />
+            <small class="campo-error" *ngIf="form.controls.nombre.touched && form.controls.nombre.invalid">Ingresa el nombre del titular.</small>
+          </div>
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-rut">RUT / identificación</label>
+            <input id="pago-rut" class="campo" formControlName="rut" autocomplete="off" />
+            <small class="campo-error" *ngIf="form.controls.rut.touched && form.controls.rut.invalid">Ingresa tu identificación.</small>
+          </div>
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-email">Correo electrónico</label>
+            <input id="pago-email" class="campo" type="email" formControlName="email" autocomplete="email" />
+            <small class="campo-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Ingresa un correo válido.</small>
+          </div>
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-direccion">Dirección de facturación</label>
+            <input id="pago-direccion" class="campo" formControlName="direccion" autocomplete="street-address" />
+            <small class="campo-error" *ngIf="form.controls.direccion.touched && form.controls.direccion.invalid">Ingresa tu dirección.</small>
+          </div>
+        </div>
+
+        <h3 class="subtitulo-tarjeta">Tarjeta</h3>
+        <div class="campos-grid campos-grid--tarjeta">
+          <div class="campo-grupo campo-grupo--ancho">
+            <label class="etiqueta" for="pago-titular">Nombre impreso en la tarjeta</label>
+            <input id="pago-titular" class="campo" formControlName="titular" autocomplete="cc-name" />
+            <small class="campo-error" *ngIf="form.controls.titular.touched && form.controls.titular.invalid">Ingresa el nombre de la tarjeta.</small>
+          </div>
+          <div class="campo-grupo campo-grupo--ancho">
+            <label class="etiqueta" for="pago-tarjeta">Número de tarjeta</label>
+            <input id="pago-tarjeta" class="campo" formControlName="tarjeta" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="19" />
+            <small class="campo-error" *ngIf="form.controls.tarjeta.touched && form.controls.tarjeta.invalid">Ingresa 16 dígitos.</small>
+          </div>
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-vencimiento">Vencimiento (MM/AA)</label>
+            <input id="pago-vencimiento" class="campo" formControlName="vencimiento" autocomplete="cc-exp" placeholder="MM/AA" maxlength="5" />
+            <small class="campo-error" *ngIf="form.controls.vencimiento.touched && form.controls.vencimiento.invalid">Usa el formato MM/AA.</small>
+          </div>
+          <div class="campo-grupo">
+            <label class="etiqueta" for="pago-cvv">CVV</label>
+            <input id="pago-cvv" class="campo" type="password" formControlName="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" />
+            <small class="campo-error" *ngIf="form.controls.cvv.touched && form.controls.cvv.invalid">Ingresa 3 o 4 dígitos.</small>
+          </div>
+        </div>
+
+        <p class="nota-seguridad">Esta demostración no procesa cobros reales ni guarda los datos de tu tarjeta.</p>
+        <p class="alerta alerta--error" role="alert" *ngIf="error">{{ error }}</p>
+        <button type="submit" class="boton boton--bloque boton-pagar" [disabled]="cargando || pagoCompletado">
+          <span class="girador" *ngIf="cargando" aria-hidden="true"></span>
+          {{ cargando ? 'Registrando pago...' : 'Pagar ' + (total(tramites) | currency:'USD':'code':'1.2-2':'en-US') }}
+        </button>
+      </form>
+    </div>
+
+    <aside class="resumen tarjeta">
+      <p class="sobrelinea">RESUMEN</p>
+      <h2>Tu pago</h2>
+      <div class="resumen__linea"><span>Trámites</span><strong>{{ tramites.length }}</strong></div>
+      <div class="resumen__total"><span>Total</span><strong>{{ total(tramites) | currency:'USD':'code':'1.2-2':'en-US' }}</strong></div>
+      <p class="resumen__ayuda">Al continuar, cada trámite pagado quedará marcado como pagado en tu cuenta.</p>
+    </aside>
+  </div>
+</section>

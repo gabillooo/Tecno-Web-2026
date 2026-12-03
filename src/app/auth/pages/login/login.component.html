@@ -1,7 +1,9 @@
-<section class="login tarjeta">
+<section class="auth-shell">
+  <div class="login tarjeta">
   <div class="tarjeta__cuerpo">
-    <h1>Permisos municipales</h1>
-    <p class="texto-suave intro">Ingresa al portal ciudadano o al panel de administración.</p>
+    <div class="auth-icono" aria-hidden="true">↪</div>
+    <h1>Iniciar sesión</h1>
+    <p class="texto-suave intro">Accede con tu cuenta municipal</p>
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
       <div class="campo-grupo">
@@ -46,9 +48,8 @@
         {{ cargando ? 'Ingresando...' : 'Ingresar' }}
       </button>
 
-      <p class="texto-suave intro">
-        ¿No tienes cuenta? <a routerLink="/auth/register">Regístrate como ciudadano</a>
-      </p>
+      <p class="pie-tarjeta">¿No tienes cuenta? <a routerLink="/auth/register">Crear una</a></p>
     </form>
+  </div>
   </div>
 </section>

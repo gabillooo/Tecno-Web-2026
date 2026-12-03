@@ -24,7 +24,11 @@
       </ng-container>
     </nav>
 
-    <div class="usuario" *ngIf="vm.usuario as usuario">
+    <a *ngIf="vm.usuario?.rol === rolCiudadano" class="carrito-link" routerLink="/ciudadano/carrito" aria-label="Ir al carrito de pagos" title="Carrito de pagos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6M10 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg>
+    </a>
+
+    <div class="usuario" [class.usuario--ciudadano]="usuario.rol === rolCiudadano" *ngIf="vm.usuario as usuario">
       <button
         type="button"
         class="avatar"
@@ -44,6 +48,11 @@
         >Modificar perfil</a>
         <button type="button" class="menu__salir" (click)="cerrarSesion()">Cerrar sesión</button>
       </div>
+    </div>
+
+    <div class="acciones-auth" *ngIf="!vm.usuario" aria-label="Acceso a la cuenta">
+      <a class="accion-auth accion-auth--secundaria" routerLink="/auth/login" [class.activo]="vm.url === '/auth/login'">Iniciar sesión</a>
+      <a class="accion-auth accion-auth--primaria" routerLink="/auth/register" [class.activo]="vm.url === '/auth/register'">Crear cuenta</a>
     </div>
   </div>
 </header>

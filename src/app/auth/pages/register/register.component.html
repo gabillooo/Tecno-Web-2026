@@ -1,7 +1,9 @@
-<section class="register tarjeta">
+<section class="auth-shell auth-shell--registro">
+  <div class="register tarjeta">
   <div class="tarjeta__cuerpo">
-    <h1>Registro de ciudadano</h1>
-    <p class="texto-suave intro">Completa tus datos para crear tu cuenta.</p>
+    <div class="auth-icono" aria-hidden="true">＋</div>
+    <h1>Crear cuenta</h1>
+    <p class="texto-suave intro">Regístrate en el portal municipal</p>
 
     <form [formGroup]="form" (ngSubmit)="registrar()">
       <div class="grilla grilla--2">
@@ -129,5 +131,6 @@
         ¿Ya tienes cuenta? <a routerLink="/auth/login">Inicia sesión</a>
       </p>
     </form>
+  </div>
   </div>
 </section>

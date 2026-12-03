@@ -216,7 +216,12 @@ export class SolicitudesService {
           documentos: [],
           observaciones: [],
           fechaCreacion: fecha.toISOString(),
-          fechaActualizacion: fecha.toISOString()
+          fechaActualizacion: fecha.toISOString(),
+          historialAcciones: [{
+            id: crypto.randomUUID(), fecha: fecha.toISOString(),
+            autor: usuario.nombre, accion: 'Solicitud ingresada',
+            detalle: `Se inició la solicitud de ${tipo.nombre}.`
+          }]
         };
         this.guardar([...this.datos.value, solicitud]);
         return of(solicitud);
@@ -228,7 +233,9 @@ export class SolicitudesService {
     return this.cambiar(d.solicitudId, (s) => ({
       ...s,
       datosFormulario: { ...s.datosFormulario, ...d.datos },
-      estado: d.paso === 3 ? EstadoSolicitud.EN_REVISION : s.estado
+      estado: d.paso === 3 ? EstadoSolicitud.EN_REVISION : s.estado,
+      fechaActualizacion: new Date().toISOString(),
+      historialAcciones: this.agregarAccion(s, `Paso ${d.paso + 1} completado`)
     }));
   }
 
@@ -260,7 +267,13 @@ export class SolicitudesService {
       numeroTransaccionSimulado: 'TX-' + Date.now()
     };
 
-    this.cambiar(id, (s) => ({ ...s, comprobantePago: p, estado: EstadoSolicitud.PAGADO })).subscribe();
+    this.cambiar(id, (s) => ({
+      ...s,
+      comprobantePago: p,
+      estado: EstadoSolicitud.PAGADO,
+      fechaActualizacion: p.fecha,
+      historialAcciones: this.agregarAccion(s, 'Pago registrado', `Monto: ${monto.toFixed(2)}.`)
+    })).subscribe();
     return of(p);
   }
 
@@ -290,7 +303,24 @@ export class SolicitudesService {
     return of(new Blob(['Comprobante simulado']));
   }
 
+  configurarVencimiento(id: string, fechaVencimiento: string): Observable<Solicitud> {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaVencimiento) || Number.isNaN(Date.parse(`${fechaVencimiento}T00:00:00`))) {
+      return throwError(() => new Error('Ingresa una fecha de vencimiento válida.'));
+    }
+    return this.cambiar(id, (s) => ({
+      ...s,
+      fechaVencimiento,
+      fechaActualizacion: new Date().toISOString(),
+      historialAcciones: this.agregarAccion(s, 'Vencimiento configurado', `Vigente hasta ${fechaVencimiento}.`)
+    }));
+  }
+
   resolver(d: ResolverSolicitudDto): Observable<Solicitud> {
+    const mensaje = d.mensaje?.trim();
+    if (d.accion === 'RECHAZAR' && !mensaje) {
+      return throwError(() => new Error('Debes indicar el motivo del rechazo.'));
+    }
+
     const e =
       d.accion === 'APROBAR'
         ? EstadoSolicitud.RESUELTO
@@ -300,7 +330,36 @@ export class SolicitudesService {
         ? EstadoSolicitud.CERRADO
         : EstadoSolicitud.EN_PROCESO;
 
-    return this.cambiar(d.solicitudId, (s) => ({ ...s, estado: e }));
+    return this.cambiar(d.solicitudId, (s) => ({
+      ...s,
+      estado: e,
+      fechaActualizacion: new Date().toISOString(),
+      observaciones: d.accion === 'RECHAZAR'
+        ? [...s.observaciones, {
+            id: crypto.randomUUID(),
+            fecha: new Date().toISOString(),
+            autor: this.auth.usuarioActual?.nombre ?? 'Administrador',
+            mensaje: mensaje!,
+            resuelta: false
+          }]
+        : s.observaciones,
+      historialAcciones: this.agregarAccion(
+        s,
+        d.accion === 'RECHAZAR' ? 'Solicitud rechazada' : d.accion === 'APROBAR' ? 'Solicitud aprobada' : d.accion === 'EMITIR' ? 'Permiso emitido' : 'Solicitud observada',
+        mensaje
+      )
+    }));
+  }
+
+  private agregarAccion(solicitud: Solicitud, accion: string, detalle?: string) {
+    const usuario = this.auth.usuarioActual;
+    return [...(solicitud.historialAcciones ?? []), {
+      id: crypto.randomUUID(),
+      fecha: new Date().toISOString(),
+      autor: usuario?.nombre ?? 'Sistema',
+      accion,
+      ...(detalle ? { detalle } : {})
+    }];
   }
 
   estadisticas(): Observable<{

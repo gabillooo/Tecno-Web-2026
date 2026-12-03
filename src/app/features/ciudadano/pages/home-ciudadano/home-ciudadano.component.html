@@ -1,11 +1,23 @@
-<section class="portada portada--ciudadano">
-  <div class="portada__contenido">
-    <span class="portada__sello">ATENCIÓN CIUDADANA</span>
-    <h1>Trámites municipales, más simples</h1>
-    <p>Consulta permisos y sigue tus solicitudes en un solo lugar.</p>
-    <a class="portada__accion" routerLink="/ciudadano/nueva-solicitud">Iniciar una solicitud <span aria-hidden="true">→</span></a>
+<section class="portada portada--ciudadano" aria-roledescription="carrusel" aria-label="Servicios del portal">
+  <div class="portada__pistas" role="tablist" aria-label="Secciones del carrusel">
+    <button *ngFor="let seccion of secciones; let i = index" type="button" role="tab"
+      [attr.aria-selected]="indiceActual === i" [attr.aria-label]="'Ver sección ' + (i + 1) + ': ' + seccion.titulo"
+      [class.activa]="indiceActual === i" (click)="irA(i)">{{ i + 1 }}</button>
   </div>
-  <div class="portada__pista" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <button class="portada__flecha portada__flecha--anterior" type="button" aria-label="Sección anterior" (click)="anterior()">‹</button>
+  <div class="portada__ventana" (mouseenter)="pausar()" (mouseleave)="reanudar()" (focusin)="pausar()" (focusout)="reanudar()">
+    <div class="portada__pista" [style.transform]="'translateX(-' + indiceActual * 100 + '%)'">
+      <article class="portada__panel" *ngFor="let seccion of secciones; let i = index" [attr.aria-hidden]="indiceActual !== i">
+        <div class="portada__contenido">
+          <span class="portada__sello">{{ seccion.sello }}</span>
+          <h1>{{ seccion.titulo }}</h1>
+          <p>{{ seccion.descripcion }}</p>
+          <a *ngIf="seccion.enlace" class="portada__accion" [routerLink]="seccion.enlace">{{ seccion.accion }} <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <button class="portada__flecha portada__flecha--siguiente" type="button" aria-label="Sección siguiente" (click)="siguiente()">›</button>
 </section>
 
 <section class="seccion inicio-seccion" aria-labelledby="secciones-titulo">
@@ -17,7 +29,7 @@
     <p class="texto-suave">Accede rápidamente a tus trámites y permisos.</p>
   </div>
 
-  <div class="grilla grilla--3 opciones">
+  <div class="grilla grilla--4 opciones">
     <article class="tarjeta opcion">
       <div class="opcion__icono" aria-hidden="true">01</div>
       <h3>Mis trámites</h3>
@@ -26,12 +38,18 @@
     </article>
     <article class="tarjeta opcion">
       <div class="opcion__icono" aria-hidden="true">02</div>
+      <h3>Mis patentes</h3>
+      <p class="texto-suave">Consulta la información de tus patentes municipales.</p>
+      <a class="opcion__enlace" routerLink="/ciudadano/mis-patentes">Ver mis patentes <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="tarjeta opcion">
+      <div class="opcion__icono" aria-hidden="true">03</div>
       <h3>Permisos disponibles</h3>
       <p class="texto-suave">Revisa requisitos, tarifas y plazos estimados.</p>
       <a class="opcion__enlace" routerLink="/ciudadano/permisos">Explorar permisos <span aria-hidden="true">→</span></a>
     </article>
     <article class="tarjeta opcion opcion--destacada">
-      <div class="opcion__icono" aria-hidden="true">03</div>
+      <div class="opcion__icono" aria-hidden="true">04</div>
       <h3>Nueva solicitud</h3>
       <p class="texto-suave">Elige el permiso que necesitas y comienza tu trámite.</p>
       <a class="opcion__enlace" routerLink="/ciudadano/nueva-solicitud">Solicitar permiso <span aria-hidden="true">→</span></a>

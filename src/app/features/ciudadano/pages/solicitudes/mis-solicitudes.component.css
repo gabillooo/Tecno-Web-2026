@@ -88,6 +88,19 @@
   overflow-wrap: anywhere;
 }
 
+.avance-tramite { margin: 16px 0; }
+.avance-tramite__texto { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; color: #183e66; font-size: .84rem; }
+.avance-tramite__texto span { color: #56606b; text-align: right; }
+.avance-tramite__barra { height: 8px; overflow: hidden; border-radius: 99px; background: #e5ebef; }
+.avance-tramite__barra span { display: block; height: 100%; border-radius: inherit; background: #00a9c7; transition: width .25s ease; }
+.avance-tramite--rechazado .avance-tramite__barra span { background: #bd3d42; }
+.historial-acciones { margin-top: 16px; padding-top: 12px; border-top: 1px solid #d7dee5; }
+.historial-acciones summary { color: #183e66; font-weight: 700; cursor: pointer; }
+.historial-acciones ol { display: grid; gap: 12px; margin: 14px 0 0; padding-left: 22px; }
+.historial-acciones li strong, .historial-acciones li span { display: block; }
+.historial-acciones li span { margin-top: 3px; color: #56606b; font-size: .83rem; }
+.historial-acciones li p { margin: 4px 0 0; }
+
 @media (max-width: 650px) {
   .mis-tramites__encabezado {
     flex-direction: column;

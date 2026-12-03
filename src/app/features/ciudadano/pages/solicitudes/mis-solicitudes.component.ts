@@ -18,6 +18,7 @@ import { SolicitudesService } from '../../../../core/services/solicitudes.servic
 export class MisSolicitudesComponent implements OnInit {
   usuario: Usuario | null = null;
   historial$!: Observable<Solicitud[]>;
+  readonly estadoRechazado = EstadoSolicitud.RECHAZADO;
 
   constructor(
     private readonly auth: AuthService,
@@ -47,6 +48,22 @@ export class MisSolicitudesComponent implements OnInit {
 
   clasePill(estado: EstadoSolicitud): string {
     return 'pill--' + ESTADO_SOLICITUD_COLOR[estado];
+  }
+
+  progreso(estado: EstadoSolicitud): number {
+    if (estado === EstadoSolicitud.RECHAZADO) return 100;
+    if ([EstadoSolicitud.PAGADO, EstadoSolicitud.CERRADO, EstadoSolicitud.DISPONIBLE].includes(estado)) return 100;
+    if ([EstadoSolicitud.RESUELTO, EstadoSolicitud.PENDIENTE_PAGO, EstadoSolicitud.EN_CONVENIO].includes(estado)) return 75;
+    if ([EstadoSolicitud.EN_REVISION, EstadoSolicitud.EN_PROCESO].includes(estado)) return 50;
+    return 25;
+  }
+
+  progresoLabel(estado: EstadoSolicitud): string {
+    if (estado === EstadoSolicitud.RECHAZADO) return 'Solicitud rechazada';
+    if ([EstadoSolicitud.PAGADO, EstadoSolicitud.CERRADO, EstadoSolicitud.DISPONIBLE].includes(estado)) return 'Trámite completado';
+    if ([EstadoSolicitud.RESUELTO, EstadoSolicitud.PENDIENTE_PAGO, EstadoSolicitud.EN_CONVENIO].includes(estado)) return 'Aprobado · pendiente de pago o emisión';
+    if ([EstadoSolicitud.EN_REVISION, EstadoSolicitud.EN_PROCESO].includes(estado)) return 'En revisión municipal';
+    return 'Solicitud recibida';
   }
 
 }

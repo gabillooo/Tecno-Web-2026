@@ -8,3 +8,15 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.fila-rechazo td { padding: 16px; background: #f4f8fa; }
+.fila-rechazo form { display: grid; max-width: 720px; gap: 8px; }
+.fila-rechazo label { color: var(--navy); font-weight: 700; }
+.fila-rechazo textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 4px; color: var(--texto); font: inherit; resize: vertical; }
+.fila-rechazo small { color: var(--tx2); }
+.fila-rechazo .acciones { margin-top: 8px; }
+.historial-admin { display: grid; gap: 8px; margin: 10px 0; padding-left: 20px; }
+.historial-admin span { display: block; color: var(--tx2); font-size: .8rem; }
+.historial-admin p { margin: 3px 0; }
+.fecha-vencimiento-label { display: block; margin: 8px 0 4px; font-size: .82rem; font-weight: 600; }
+.fecha-vencimiento-input { display: block; margin-bottom: 8px; padding: 6px; border: 1px solid var(--borde); border-radius: 4px; }

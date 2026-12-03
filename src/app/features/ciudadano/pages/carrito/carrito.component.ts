@@ -24,6 +24,7 @@ export class CarritoComponent implements OnInit {
   cargando = false;
   pagoCompletado = false;
   error = '';
+  seleccionados: Record<string, boolean> = {};
 
   readonly form = this.fb.nonNullable.group({
     nombre: ['', Validators.required],
@@ -66,16 +67,31 @@ export class CarritoComponent implements OnInit {
         .map((solicitud) => ({
           solicitud,
           monto: permisos.find((permiso) => permiso.id === solicitud.tipoPermisoId)?.tarifa ?? 0,
-        })))
+        }))
+        .map((item) => {
+          if (this.seleccionados[item.solicitud.id] === undefined) {
+            this.seleccionados[item.solicitud.id] = true;
+          }
+          return item;
+        }))
     );
   }
 
+  alternarSeleccion(id: string, seleccionado: boolean): void {
+    this.seleccionados[id] = seleccionado;
+  }
+
+  tramitesSeleccionados(tramites: TramitePago[]): TramitePago[] {
+    return tramites.filter((item) => this.seleccionados[item.solicitud.id]);
+  }
+
   total(tramites: TramitePago[]): number {
-    return tramites.reduce((suma, item) => suma + item.monto, 0);
+    return this.tramitesSeleccionados(tramites).reduce((suma, item) => suma + item.monto, 0);
   }
 
   pagar(tramites: TramitePago[]): void {
-    if (tramites.length === 0 || this.cargando || this.pagoCompletado) return;
+    const tramitesAPagar = this.tramitesSeleccionados(tramites);
+    if (tramitesAPagar.length === 0 || this.cargando) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -83,7 +99,7 @@ export class CarritoComponent implements OnInit {
 
     this.error = '';
     this.cargando = true;
-    forkJoin(tramites.map((item) => this.solicitudes.pagarSimulado(item.solicitud.id, item.monto)))
+    forkJoin(tramitesAPagar.map((item) => this.solicitudes.pagarSimulado(item.solicitud.id, item.monto)))
       .subscribe({
         next: () => {
           this.cargando = false;

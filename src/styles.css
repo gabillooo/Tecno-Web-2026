@@ -4,36 +4,39 @@
    Regla: en los componentes se usan estas variables, no colores escritos a mano.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
-
 /* ---------- 1. Variables ---------- */
 :root {
-  /* Paleta de la guía */
-  --navy: #112F4E;
-  --rojo: #D83933;
-  --cian: #00BDE3;
-  --celeste: #D2EBF1;
-  --celeste-claro: #E7F6F8;
-  --rojo-oscuro: #B50909;
-  --verde: #2e8540;
-  --gris: #555555;
-  --borde: #d9d9d9;
-  --fondo-suave: #F4F7FA;
+  /* NYC municipal: barra navy, títulos terracota y acentos cian */
+  --navy: #102f4b;
+  --rojo: #b54f4b;
+  --cian: #36b6c7;
+  --celeste: #d9edf0;
+  --celeste-claro: #eef6f7;
+  --rojo-oscuro: #963b38;
+  --verde: #397a59;
+  --gris: #59636c;
+  --borde: #d7dce0;
+  --fondo-suave: #f3f5f6;
   --blanco: #ffffff;
-  --texto: #1b1b1b;
-  --tx2: #5c6a79;
-  --azul: #1A4480;            /* hover del botón primario y enlaces */
-  --rojo-claro: #fbe1e0;      /* fondo de rechazado y errores */
-  --gris-azulado: #8fa3b8;    /* enlaces "Próximamente" sobre navy */
+  --texto: #202a32;
+  --tx2: #68737c;
+  --azul: #2475a3;
+  --rojo-claro: #fae9e8;
+  --gris-azulado: #a7b7c5;
+  --navy-profundo: #0b263e;
+  --verde-claro: #e9f2ed;
+  --ambar: #8a672f;
+  --ambar-claro: #faf3e5;
+  --borde-frio: #bfc8ce;
 
   /* Tipografía */
-  --fuente-texto: 'Source Sans 3', sans-serif;
-  --fuente-titulo: 'Merriweather', Georgia, serif;
+  --fuente-texto: Arial, 'Helvetica Neue', sans-serif;
+  --fuente-titulo: Georgia, 'Times New Roman', serif;
 
   /* Forma */
-  --radio-tarjeta: 10px;
-  --radio-boton: 6px;
-  --sombra: 0 1px 4px rgb(17 47 78 / 10%);
+  --radio-tarjeta: 4px;
+  --radio-boton: 4px;
+  --sombra: 0 1px 3px rgb(16 47 75 / 8%);
 }
 
 /* ---------- 2. Base ---------- */
@@ -54,6 +57,13 @@ body {
 
 a {
   color: var(--azul);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--fuente-texto);
 }
 
 /* Foco visible: anillo cian de 4 px en todos los controles */
@@ -88,7 +98,7 @@ h2,
 .titulo-seccion {
   margin: 0 0 20px;
   padding-bottom: 8px;
-  border-bottom: 5px solid var(--rojo);
+  border-bottom: 3px solid var(--rojo);
   color: var(--rojo);
   font-size: 1.625rem;
   line-height: 1.25;
@@ -175,6 +185,18 @@ h3 {
   box-shadow: var(--sombra);
 }
 
+.tarjeta,
+.tabla-contenedor,
+.mis-tramites__tarjeta,
+.patente-card,
+.panel-pago,
+.resumen,
+.formulario,
+.perfil__tarjeta {
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+}
+
 .tarjeta__cuerpo {
   padding: 20px;
 }
@@ -185,13 +207,13 @@ h3 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 20px;
+  min-height: 38px;
+  padding: 7px 16px;
   background: var(--navy);
   border: 2px solid var(--navy);
   border-radius: var(--radio-boton);
   color: var(--blanco);
-  font: 700 1rem var(--fuente-texto);
+  font: 700 .92rem var(--fuente-texto);
   text-decoration: none;
   cursor: pointer;
 }
@@ -229,8 +251,8 @@ h3 {
 }
 
 .boton--exito:hover {
-  background: #246b34;
-  border-color: #246b34;
+  background: var(--verde);
+  border-color: var(--verde);
 }
 
 /* Peligro: solo Eliminar, siempre con confirmación en línea */
@@ -240,8 +262,8 @@ h3 {
 }
 
 .boton--peligro:hover {
-  background: #8f0707;
-  border-color: #8f0707;
+  background: var(--rojo-oscuro);
+  border-color: var(--rojo-oscuro);
 }
 
 .boton--pequeno {
@@ -288,13 +310,19 @@ h3 {
 
 .campo {
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
+  min-height: 40px;
+  padding: 8px 10px;
   background: var(--blanco);
-  border: 2px solid var(--texto);
-  border-radius: 4px;
+  border: 1px solid var(--borde-frio);
+  border-radius: var(--radio-boton);
   color: var(--texto);
   font: inherit;
+}
+
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  border-radius: var(--radio-boton);
 }
 
 .campo:disabled {
@@ -326,7 +354,7 @@ h3 {
 }
 
 .alerta--ok {
-  background: #e7f4e4;
+  background: var(--verde-claro);
   border-left-color: var(--verde);
   color: var(--verde);
 }
@@ -358,13 +386,13 @@ h3 {
 }
 
 .insignia--gris {
-  background: #eceef1;
+  background: var(--fondo-suave);
   color: var(--tx2);
 }
 
 /* Pills de estado: los 12 estados se reparten en 5 colores */
 .pill--cian     { background: var(--celeste-claro); color: var(--azul); }
-.pill--amarillo { background: #fdf3d9; color: #936f38; }
-.pill--verde    { background: #e7f4e4; color: var(--verde); }
+.pill--amarillo { background: var(--ambar-claro); color: var(--ambar); }
+.pill--verde    { background: var(--verde-claro); color: var(--verde); }
 .pill--rojo     { background: var(--rojo-claro); color: var(--rojo); }
-.pill--gris     { background: #eceef1; color: var(--tx2); }
+.pill--gris     { background: var(--fondo-suave); color: var(--tx2); }

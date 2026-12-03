@@ -8,7 +8,7 @@
 
 .eyebrow {
   margin-bottom: 8px;
-  color: #1b7083;
+  color: var(--azul);
   font-size: .8rem;
   font-weight: 700;
   letter-spacing: .12em;
@@ -19,12 +19,12 @@
   gap: 4px;
   min-width: 230px;
   padding: 16px 20px;
-  background: #e7f6f8;
-  border-left: 5px solid #00bde3;
+  background: var(--celeste-claro);
+  border-left: 3px solid var(--cian);
 }
 
 .perfil-ciudadano span {
-  color: #555;
+  color: var(--tx2);
 }
 
 .patentes-seccion {
@@ -40,13 +40,14 @@
 
 .patente-card {
   padding: 18px;
-  background: #fff;
-  border: 1px solid #78b8c8;
-  border-top: 5px solid #d18b22;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--cian);
+  border-radius: var(--radio-tarjeta);
 }
 
 .patente-card.emitida {
-  border-top-color: #21835b;
+  border-top-color: var(--verde);
 }
 
 .card-heading {
@@ -58,20 +59,20 @@
 
 .card-heading h3 {
   margin: 0;
-  color: #133a61;
+  color: var(--navy);
 }
 
 .estado {
   flex: 0 0 auto;
   padding: 4px 8px;
-  background: #f3efe3;
+  background: var(--fondo-suave);
   font-size: .8rem;
   font-weight: 700;
 }
 
 .emitida .estado {
-  background: #e0f2e9;
-  color: #176441;
+  background: var(--verde-claro);
+  color: var(--verde);
 }
 
 dl {
@@ -87,7 +88,7 @@ dl div {
 }
 
 dt {
-  color: #555;
+  color: var(--tx2);
   font-weight: 700;
 }
 
@@ -96,8 +97,8 @@ dd {
   overflow-wrap: anywhere;
 }
 
-.aviso-vencimiento { margin: 16px 0 0; padding: 10px 12px; border-left: 4px solid #d18b22; background: #fff7e8; color: #704900; font-size: .88rem; }
-.aviso-vencimiento--vencido { border-left-color: #bd3d42; background: #fff0f0; color: #8c292e; }
+.aviso-vencimiento { margin: 16px 0 0; padding: 10px 12px; border-left: 3px solid var(--ambar); background: var(--ambar-claro); color: var(--ambar); font-size: .88rem; }
+.aviso-vencimiento--vencido { border-left-color: var(--rojo); background: var(--rojo-claro); color: var(--rojo-oscuro); }
 
 @media (max-width: 700px) {
   .ciudadano-intro {

@@ -14,10 +14,10 @@
 }
 
 .admin-tabla th {
-  padding: 12px 16px;
-  background: var(--fondo-suave);
-  border-bottom: 2px solid var(--navy);
-  color: var(--navy);
+  padding: 11px 14px;
+  background: var(--navy);
+  border-bottom: 2px solid var(--cian);
+  color: var(--blanco);
   font-size: .85rem;
   font-weight: 700;
   text-align: left;
@@ -25,7 +25,7 @@
 }
 
 .admin-tabla td {
-  padding: 14px 16px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--borde);
   vertical-align: middle;
 }

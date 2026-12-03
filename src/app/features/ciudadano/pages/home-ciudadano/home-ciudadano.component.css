@@ -7,7 +7,7 @@
   overflow: hidden;
   margin: -24px -24px 0;
   padding: 48px max(7.5%, calc((100vw - 1250px) / 2));
-  background: repeating-linear-gradient(48deg, #d9f0f4 0 18px, #cbe8ee 18px 36px);
+  background: linear-gradient(105deg, var(--navy) 0 55%, var(--navy-profundo) 55% 100%);
 }
 .portada__ventana { width: 100%; overflow: hidden; }
 .portada__pista { display: flex; width: 100%; transition: transform 650ms cubic-bezier(.22,.61,.36,1); }
@@ -15,18 +15,18 @@
 .portada__panel::before {
   position: absolute;
   inset: 0 40% 0 0;
-  background: linear-gradient(90deg, var(--navy) 65%, rgb(17 47 78 / 88%));
+  background: linear-gradient(90deg, var(--navy) 72%, rgb(16 47 75 / 76%));
   content: '';
 }
-.portada__contenido { position: relative; z-index: 1; width: min(620px, 66%); padding: 30px 34px; color: white; }
-.portada__sello { display: inline-block; margin-bottom: 16px; padding: 3px 12px; background: white; color: var(--navy); font-size: .76rem; font-weight: 700; letter-spacing: .12em; }
-.portada h1 { margin: 0 0 12px; color: white; font-size: clamp(1.8rem, 3vw, 2.5rem); }
-.portada p { max-width: 470px; margin: 0 0 20px; color: #e4f3f7; font-size: 1.08rem; }
-.portada__accion { display: inline-flex; gap: 10px; padding-bottom: 4px; border-bottom: 3px solid var(--cian); color: white; font-weight: 700; text-decoration: none; }
+.portada__contenido { position: relative; z-index: 1; width: min(620px, 66%); padding: 30px 34px; color: var(--blanco); }
+.portada__sello { display: inline-block; margin-bottom: 16px; padding: 3px 12px; background: var(--blanco); color: var(--navy); font-size: .76rem; font-weight: 700; letter-spacing: .12em; }
+.portada h1 { margin: 0 0 12px; color: var(--blanco); font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.portada p { max-width: 470px; margin: 0 0 20px; color: var(--celeste); font-size: 1.08rem; }
+.portada__accion { display: inline-flex; gap: 10px; padding-bottom: 4px; border-bottom: 3px solid var(--cian); color: var(--blanco); font-weight: 700; text-decoration: none; }
 .portada__pistas { position: absolute; z-index: 2; right: 7%; bottom: 24px; display: flex; gap: 8px; }
-.portada__pistas button { width: 32px; height: 32px; border: 1px solid white; border-radius: 50%; background: transparent; color: white; cursor: pointer; font-weight: 700; }
+.portada__pistas button { width: 32px; height: 32px; border: 1px solid var(--blanco); border-radius: 50%; background: transparent; color: var(--blanco); cursor: pointer; font-weight: 700; }
 .portada__pistas button.activa { border-color: var(--cian); background: var(--cian); color: var(--navy); }
-.portada__flecha { position: absolute; z-index: 2; top: 50%; display: grid; width: 42px; height: 42px; transform: translateY(-50%); place-items: center; border: 1px solid rgb(255 255 255 / 75%); border-radius: 50%; background: rgb(17 47 78 / 72%); color: white; cursor: pointer; font-size: 1.8rem; line-height: 1; }
+.portada__flecha { position: absolute; z-index: 2; top: 50%; display: grid; width: 42px; height: 42px; transform: translateY(-50%); place-items: center; border: 1px solid rgb(255 255 255 / 75%); border-radius: var(--radio-boton); background: rgb(16 47 75 / 76%); color: var(--blanco); cursor: pointer; font-size: 1.8rem; line-height: 1; }
 .portada__flecha:hover { background: var(--rojo); }
 .portada__flecha--anterior { left: 18px; }
 .portada__flecha--siguiente { right: 18px; }
@@ -37,7 +37,7 @@
 .sobrelinea { color: var(--navy); font-size: .72rem; font-weight: 700; letter-spacing: .13em; }
 .opciones { gap: 18px; }
 .opciones.grilla--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.opcion { display: flex; min-height: 220px; flex-direction: column; align-items: flex-start; padding: 24px; border-top: 4px solid var(--cian); border-radius: 4px; }
+.opcion { display: flex; min-height: 220px; flex-direction: column; align-items: flex-start; padding: 24px; border-top: 3px solid var(--cian); border-radius: var(--radio-tarjeta); }
 .opcion--destacada { border-top-color: var(--rojo); }
 .opcion__icono { display: grid; width: 38px; height: 38px; place-items: center; margin-bottom: 14px; border: 2px solid var(--navy); color: var(--navy); font-size: .78rem; font-weight: 700; }
 .opcion h3 { margin: 0 0 6px; font-size: 1.1rem; }

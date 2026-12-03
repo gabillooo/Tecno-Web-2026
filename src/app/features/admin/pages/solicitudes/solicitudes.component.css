@@ -9,7 +9,7 @@
   white-space: nowrap;
 }
 
-.fila-rechazo td { padding: 16px; background: #f4f8fa; }
+.fila-rechazo td { padding: 16px; background: var(--fondo-suave); }
 .fila-rechazo form { display: grid; max-width: 720px; gap: 8px; }
 .fila-rechazo label { color: var(--navy); font-weight: 700; }
 .fila-rechazo textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 4px; color: var(--texto); font: inherit; resize: vertical; }

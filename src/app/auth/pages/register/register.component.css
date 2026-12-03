@@ -4,23 +4,23 @@
   place-items: center;
   margin: -32px -24px -48px;
   padding: 32px 20px;
-  background: var(--celeste-claro);
+  background: var(--fondo-suave);
 }
 .register {
   width: min(100%, 760px);
   margin: 0 auto;
-  border: 0;
-  border-radius: 7px;
-  box-shadow: 0 10px 30px rgb(17 47 78 / 8%);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
 }
 .register .tarjeta__cuerpo { padding: 26px 30px 22px; }
 .register h1 { margin: 0 0 4px; text-align: center; font-size: 1.35rem; }
-.auth-icono { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 8px; border-radius: 7px; background: var(--navy); color: var(--blanco); font-size: 1.35rem; font-weight: 700; }
+.auth-icono { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 8px; border-radius: var(--radio-boton); background: var(--navy); color: var(--blanco); font-size: 1.35rem; font-weight: 700; }
 .intro { margin: 0 0 18px; text-align: center; font-size: .82rem; }
 .register .grilla--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 .register .campo-grupo { gap: 4px; margin-bottom: 10px; }
 .register .etiqueta { font-size: .92rem; }
-.register .campo { min-height: 40px; padding: 7px 10px; border-width: 1px; border-color: #cbd3da; font-size: .9rem; }
+.register .campo { min-height: 40px; padding: 7px 10px; border-width: 1px; border-color: var(--borde-frio); font-size: .9rem; }
 .register .texto-suave { min-height: 18px; margin: 0; font-size: .78rem; }
 .documento-fila { display: grid; grid-template-columns: minmax(135px, .9fr) minmax(0, 1.2fr); gap: 7px; }
 .tipo-documento { padding-right: 4px; }

@@ -4,15 +4,15 @@
   place-items: center;
   margin: -32px -24px -48px;
   padding: 36px 20px;
-  background: var(--celeste-claro);
+  background: var(--fondo-suave);
 }
 
 .login {
   width: min(100%, 390px);
   margin: 0 auto;
-  border: 0;
-  border-radius: 7px;
-  box-shadow: 0 10px 30px rgb(17 47 78 / 8%);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
 }
 
 .login .tarjeta__cuerpo { padding: 28px 30px 24px; }
@@ -28,9 +28,9 @@
   font-size: .82rem;
 }
 
-.auth-icono { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 8px; border-radius: 7px; background: var(--navy); color: var(--blanco); font-size: 1.35rem; font-weight: 700; }
+.auth-icono { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 8px; border-radius: var(--radio-boton); background: var(--navy); color: var(--blanco); font-size: 1.35rem; font-weight: 700; }
 .login .etiqueta { font-size: .85rem; }
-.login .campo { min-height: 40px; border-width: 1px; border-color: #cbd3da; font-size: .9rem; }
+.login .campo { min-height: 40px; border-width: 1px; border-color: var(--borde-frio); font-size: .9rem; }
 .login .campo-grupo { gap: 4px; margin-bottom: 12px; }
 .login .boton--bloque { min-height: 42px; margin-top: 4px; }
 .pie-tarjeta { margin: 16px 0 0; color: var(--tx2); font-size: .82rem; text-align: center; }

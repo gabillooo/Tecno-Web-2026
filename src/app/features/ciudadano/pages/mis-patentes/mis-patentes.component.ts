@@ -17,7 +17,6 @@ import { SolicitudesService } from '../../../../core/services/solicitudes.servic
 export class MisPatentesComponent implements OnInit {
   usuario: Usuario | null = null;
   patentesEmitidas$!: Observable<Solicitud[]>;
-  solicitudesPatentes$!: Observable<Solicitud[]>;
 
   constructor(
     private readonly auth: AuthService,
@@ -27,16 +26,11 @@ export class MisPatentesComponent implements OnInit {
   ngOnInit(): void {
     this.usuario = this.auth.usuarioActual;
     const solicitudes$ = this.usuario
-      ? this.solicitudesService.misSolicitudes(this.usuario.id).pipe(
-          map((solicitudes) => solicitudes.filter((solicitud) => this.esPatente(solicitud)))
-        )
+      ? this.solicitudesService.misSolicitudes(this.usuario.id)
       : of([]);
 
     this.patentesEmitidas$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter((solicitud) => this.estaAprobada(solicitud.estado)))
-    );
-    this.solicitudesPatentes$ = solicitudes$.pipe(
-      map((solicitudes) => solicitudes.filter((solicitud) => this.estaEnRevision(solicitud.estado)))
+      map((solicitudes) => solicitudes.filter((solicitud) => this.estaAprobada(solicitud)))
     );
   }
 
@@ -49,6 +43,7 @@ export class MisPatentesComponent implements OnInit {
   }
 
   estadoLabel(solicitud: Solicitud): string {
+    if (solicitud.comprobantePago || solicitud.estado === EstadoSolicitud.PAGADO) return 'Aprobada';
     return ESTADO_SOLICITUD_LABEL[solicitud.estado];
   }
 
@@ -59,16 +54,8 @@ export class MisPatentesComponent implements OnInit {
     return Math.ceil((vencimiento.getTime() - hoy.getTime()) / 86400000);
   }
 
-  private esPatente(solicitud: Solicitud): boolean {
-    return solicitud.tipoPermisoId.toLocaleLowerCase().includes('patente') ||
-      solicitud.tipoPermisoNombre.toLocaleLowerCase().includes('patente');
+  private estaAprobada(solicitud: Solicitud): boolean {
+    return Boolean(solicitud.comprobantePago) || solicitud.estado === EstadoSolicitud.PAGADO;
   }
 
-  private estaAprobada(estado: EstadoSolicitud): boolean {
-    return [EstadoSolicitud.RESUELTO, EstadoSolicitud.PAGADO, EstadoSolicitud.CERRADO].includes(estado);
-  }
-
-  private estaEnRevision(estado: EstadoSolicitud): boolean {
-    return [EstadoSolicitud.RECIBIDO, EstadoSolicitud.EN_REVISION, EstadoSolicitud.EN_PROCESO].includes(estado);
-  }
 }

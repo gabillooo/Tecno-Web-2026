@@ -2,7 +2,7 @@
   <div>
     <p class="eyebrow">PORTAL CIUDADANO</p>
     <h1>Mis patentes</h1>
-    <p class="muted">Consulta las patentes aprobadas y las solicitudes que siguen en revisión.</p>
+    <p class="muted">Consulta las patentes que ya pagaste y fueron aprobadas.</p>
   </div>
   <div class="perfil-ciudadano" *ngIf="usuario">
     <strong>{{ usuario.nombre }}</strong>
@@ -13,7 +13,7 @@
 
 <section class="patentes-seccion">
   <h2>Patentes aprobadas</h2>
-    <p class="muted">Patentes que ya fueron aprobadas por la municipalidad, incluidas las emitidas o pagadas.</p>
+  <p class="muted">Aquí aparecen únicamente las patentes con el pago registrado.</p>
   <div class="patentes-grid" *ngIf="patentesEmitidas$ | async as patentes">
     <article class="patente-card emitida" *ngFor="let patente of patentes">
       <div class="card-heading">
@@ -35,26 +35,6 @@
         </ng-container>
       </p>
     </article>
-    <p class="notice" *ngIf="patentes.length === 0">Todavía no tienes patentes emitidas.</p>
-  </div>
-</section>
-
-<section class="patentes-seccion">
-  <h2>Solicitudes de patentes</h2>
-    <p class="muted">Solicitudes recibidas, en revisión o en proceso. Las rechazadas se conservan en Mis trámites.</p>
-  <div class="patentes-grid" *ngIf="solicitudesPatentes$ | async as solicitudes">
-    <article class="patente-card" *ngFor="let solicitud of solicitudes">
-      <div class="card-heading">
-        <h3>{{ nombreComercial(solicitud) }}</h3>
-        <span class="estado">{{ estadoLabel(solicitud) }}</span>
-      </div>
-      <p>{{ solicitud.tipoPermisoNombre }}</p>
-      <dl>
-        <div><dt>Folio</dt><dd>{{ solicitud.folio }}</dd></div>
-        <div><dt>Dirección</dt><dd>{{ direccion(solicitud) }}</dd></div>
-        <div><dt>Última actualización</dt><dd>{{ solicitud.fechaActualizacion | date:'dd/MM/yyyy':'UTC' }}</dd></div>
-      </dl>
-    </article>
-    <p class="notice" *ngIf="solicitudes.length === 0">No tienes otras solicitudes de patentes.</p>
+    <p class="notice" *ngIf="patentes.length === 0">Todavía no tienes patentes aprobadas.</p>
   </div>
 </section>
